@@ -1,0 +1,148 @@
+:root {
+    --primary-color: #9a621f; 
+    --secondary-color: #000000; 
+    --accent-color: #000000; 
+    --text-color: #333333;
+    --background-color: #F8F8F8;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --header-height: 80px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* === LA CORRECTION EST ICI === */
+html {
+    scroll-behavior: smooth; /* Bonus : ajoute un défilement fluide */
+    scroll-padding-top: 100px; /* Règle le problème : crée une marge de sécurité en haut */
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-top: 40px;    
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0 20px;
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.main-nav > ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    position: relative;
+}
+
+.main-nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 30px 20px;
+    display: block;
+    transition: background-color: 0.3s;
+}
+
+.main-nav ul li a:hover {
+    background-color: var(--secondary-color);
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    background-color: var(--primary-color);
+    list-style: none;
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 2000;
+}
+
+.main-nav ul li:hover > .submenu {
+    display: block;
+}
+
+.submenu li a {
+    padding: 15px 20px;
+}
+
+main {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.section-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.section-card img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-nav ul li a {
+        padding: 15px;
+    }
+
+    .submenu {
+        position: static;
+        background-color: var(--secondary-color);
+    }
+}
